@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikinomo · Universo Cozy</title>
+<meta name="description" content="Portada de acceso a los espacios personal y docente de Wikinomo.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#393329;--muted:#655c50;--paper:#fbf6eb;--line:#ded3bf;--green:#41543d;--rose:#704858}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 10% 0%,#efe2c8,transparent 55%),var(--paper);font:16px/1.55 system-ui,sans-serif;min-height:100vh}
+main{width:min(1120px,100%);margin:auto;padding:clamp(18px,4vw,48px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand,.eyebrow{font-size:.77rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.brand{color:var(--green)}
+button,.button{font:inherit;border:1px solid #bcb098;border-radius:12px;background:#fffaf0;color:var(--ink);padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.button:hover{filter:brightness(.96)}
+:focus-visible{outline:3px solid #795d9b;outline-offset:3px}
+.hero{text-align:center;padding:clamp(34px,7vw,85px) 0 clamp(28px,5vw,55px)}
+.hero h1{font:normal clamp(3rem,9vw,6.7rem)/1.05 Georgia,serif;letter-spacing:-.06em;margin:10px 0;color:#354431}
+.hero p{font:italic clamp(1.05rem,2.4vw,1.5rem)/1.5 Georgia,serif;color:var(--muted);margin:12px auto;max-width:660px}
+.flourish{color:#8e7958;letter-spacing:.5em}
+.portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.portal{overflow:hidden;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px #493b2612;background:#fffaf1;display:flex;flex-direction:column}
+.art{height:clamp(175px,25vw,270px);overflow:hidden;display:grid;place-items:center}
+.personal .art{background:linear-gradient(140deg,#e7d5ad,#d1d8b7)}
+.teacher .art{background:linear-gradient(140deg,#d2e0d9,#b6c8cf)}
+.art svg{width:100%;height:100%;display:block}
+.body{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.personal{--accent:#41543d}.teacher{--accent:#385366}
+.eyebrow{color:var(--accent)}
+h2{font:normal clamp(1.8rem,4vw,2.8rem)/1.13 Georgia,serif;margin:8px 0 12px;color:var(--accent)}
+.body p{margin:0 0 16px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0 0 20px}
+.tags li{border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:.85rem;background:#fffdf8}
+.body .button,.body button{margin-top:auto;background:var(--accent);border-color:var(--accent);color:white;font-weight:600}
+footer{padding:30px 0 8px;text-align:center;color:var(--muted);font-size:.88rem}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:24px;width:min(500px,calc(100% - 28px))}
+dialog::backdrop{background:#30271e66}
+dialog h2{color:var(--green);font-size:1.9rem}
+label{display:block;font-weight:600;margin-top:14px}
+input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #bcb098;background:#fffdf7;color:var(--ink);border-radius:9px;margin:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#save{background:var(--green);color:white}
+#error{color:#963e34}
+@media(max-width:680px){.portals{grid-template-columns:1fr}.art{height:190px}.top .brand{letter-spacing:.08em}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#685a42" opacity=".16"/></pattern>
+<pattern id="thread" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 2H9 M0 6H9" stroke="#76603d" stroke-width="1" opacity=".42"/></pattern>
+<linearGradient id="book" x2="1" y2="1"><stop stop-color="#f8eaca"/><stop offset="1" stop-color="#b39a69"/></linearGradient>
+<linearGradient id="ball" x2="1" y2="1"><stop stop-color="#a1ad77"/><stop offset="1" stop-color="#65764e"/></linearGradient>
+<symbol id="personal-art" viewBox="0 0 500 240">
+<rect width="500" height="240" fill="url(#dots)"/>
+<g stroke="#68583d" stroke-width="2.5" stroke-linejoin="round">
+<path d="M45 178 Q105 166 171 182 L228 193 Q146 184 58 193Z" fill="#aa885d"/>
+<path d="M53 163 Q111 142 175 164 L228 185 Q159 169 57 184Z" fill="url(#book)"/>
+<path d="M57 154 Q107 126 169 150 Q202 158 228 185 Q176 159 57 172Z" fill="#f8e9c8"/>
+<path d="M65 154 Q109 140 164 157 M69 160 Q112 147 162 163 M175 153 Q205 160 222 180" fill="none" stroke="#aa936a"/>
+<circle cx="318" cy="116" r="68" fill="url(#ball)"/>
+<circle cx="318" cy="116" r="65" fill="url(#thread)" stroke="none"/>
+<g fill="none" stroke="#596b45" stroke-width="2"><path d="M262 87 Q312 86 356 155 M257 98 Q305 97 347 165 M252 109 Q293 105 337 173 M281 58 Q341 83 377 133 M294 52 Q350 78 383 120 M308 49 Q353 72 385 108"/><path d="M270 151 Q285 104 351 62 M276 163 Q300 114 363 72 M288 174 Q311 126 374 83"/><path d="M361 161 Q382 183 417 171 Q451 162 462 191" stroke-width="3"/></g>
+<g fill="none" stroke="#61704c" stroke-width="2"><path d="M423 150 Q411 105 440 48"/><path d="M427 113 Q404 91 402 76 Q425 78 427 113 M430 96 Q453 88 460 69 Q437 72 430 96 M434 78 Q421 58 425 44 Q443 52 434 78"/></g>
+</g></symbol>
+<symbol id="teacher-art" viewBox="0 0 500 240">
+<rect width="500" height="240" fill="url(#dots)"/>
+<g stroke="#455b60" stroke-width="2.5" stroke-linejoin="round">
+<rect x="44" y="52" width="178" height="131" rx="8" fill="#809b91"/>
+<rect x="52" y="60" width="162" height="115" rx="3" fill="#e2eadc"/>
+<g fill="none" stroke="#66827d"><path d="M70 151H195 M80 155V78"/><path d="M81 139 Q109 130 127 104 T188 81" stroke-width="3"/><path d="M99 142 L112 125 M139 104 L153 94"/></g>
+<path d="M259 182 Q307 160 354 181 L399 198 Q335 186 267 201Z" fill="#8b9b9b"/>
+<path d="M264 172 Q310 150 353 175 L399 195 Q340 174 267 190Z" fill="#f5e9d0"/>
+<path d="M271 172 Q312 157 351 180 M276 180 Q314 166 351 186" fill="none" stroke="#ab9d80"/>
+<g transform="translate(294 34)" fill="none" stroke="#526d73" stroke-width="3"><ellipse cx="43" cy="49" rx="40" ry="15"/><ellipse cx="43" cy="49" rx="40" ry="15" transform="rotate(60 43 49)"/><ellipse cx="43" cy="49" rx="40" ry="15" transform="rotate(120 43 49)"/><circle cx="43" cy="49" r="5" fill="#526d73"/></g>
+<g fill="none" stroke="#667f76"><path d="M424 165 Q436 107 460 83"/><path d="M434 130 Q418 110 420 95 Q438 101 434 130 M443 111 Q461 106 470 91 Q449 93 443 111"/></g>
+</g></symbol>
+</defs>
+</svg>
+<main>
+<div class="top"><span class="brand">✦ Universo Cozy</span><button id="settings" type="button">Configurar accesos</button></div>
+<header class="hero"><div class="flourish" aria-hidden="true">❦ · ❦</div><h1>Wikinomo</h1><p>Tu biblioteca, tus estudios y tu mundo docente en un mismo lugar.</p></header>
+<div class="portals">
+<article class="portal personal">
+<div class="art"><svg viewBox="0 0 500 240" role="img" aria-label="Libros abiertos, ovillo y hojas"><use href="#personal-art"/></svg></div>
+<div class="body"><span class="eyebrow">01 · Espacio personal</span><h2>Wikinomo Personal</h2><p>Explora tus lecturas, conocimientos, idiomas y proyectos de crochet.</p>
+<ul class="tags"><li>Bookflix</li><li>Atlas Scientiae</li><li>Inglés</li><li>Ecosistema de Hilos</li><li>Estudios</li></ul>
+<button id="personal" type="button">Configurar acceso personal</button></div>
+</article>
+<article class="portal teacher">
+<div class="art"><svg viewBox="0 0 500 240" role="img" aria-label="Pizarra, átomo y cuaderno docente"><use href="#teacher-art"/></svg></div>
+<div class="body"><span class="eyebrow">02 · Espacio docente</span><h2>Wikinomo Docente</h2><p>Accede a tu organización de clases, materiales y recursos de enseñanza.</p>
+<ul class="tags"><li>Teacher Wiki</li><li>Asignaturas</li><li>Teacher Hub</li><li>Recursos PCE</li></ul>
+<button id="teacher" type="button">Configurar acceso docente</button></div>
+</article>
+</div>
+<footer>Los accesos se guardan en este navegador. Configúralos también en tus otros dispositivos.</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+<form id="config">
+<h2 id="dialogTitle">Configurar accesos</h2>
+<p>Pega las direcciones web de tus Wikinomo. Usa la URL publicada de cada aplicación.</p>
+<label for="personalUrl">Wikinomo Personal</label><input id="personalUrl" type="url" placeholder="https://…" autocomplete="off">
+<label for="teacherUrl">Wikinomo Docente</label><input id="teacherUrl" type="url" placeholder="https://…" autocomplete="off">
+<p id="error" role="alert"></p>
+<div class="actions"><button id="save" type="submit">Guardar</button><button id="cancel" type="button">Cancelar</button></div>
+</form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const key='wikinomo-portal-links-v1';
+let links={personal:'',teacher:''};
+function validUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}');links={personal:validUrl(saved.personal||''),teacher:validUrl(saved.teacher||'')}}catch(e){}
+function render(){
+ for(const [id,label] of [['personal','personal'],['teacher','docente']]){
+  $(id).textContent=links[id]?'Abrir Wikinomo '+(id==='personal'?'Personal':'Docente')+' ↗':'Configurar acceso '+label;
+ }
+}
+function settings(focus){
+ $('personalUrl').value=links.personal;$('teacherUrl').value=links.teacher;$('error').textContent='';
+ $('dialog').showModal();if(focus)$(focus+'Url').focus();
+}
+$('settings').onclick=()=>settings();
+for(const id of ['personal','teacher'])$(id).onclick=()=>{if(links[id])window.open(links[id],'_blank','noopener,noreferrer');else settings(id)};
+$('cancel').onclick=()=>$('dialog').close();
+$('config').onsubmit=e=>{
+ e.preventDefault();const p=$('personalUrl').value.trim(),t=$('teacherUrl').value.trim();
+ if((p&&!validUrl(p))||(t&&!validUrl(t))){$('error').textContent='Introduce direcciones HTTPS válidas.';return}
+ const next={personal:validUrl(p),teacher:validUrl(t)};
+ try{localStorage.setItem(key,JSON.stringify(next))}catch(e){$('error').textContent='El navegador no permite guardar accesos locales.';return}
+ links=next;render();$('dialog').close();
+};
+render();
+</script>
+</body></html>
