@@ -44,6 +44,10 @@ input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #bcb09
 #save{background:var(--green);color:white}
 #error{color:#963e34}
 @media(max-width:680px){.portals{grid-template-columns:1fr}.art{height:190px}.top .brand{letter-spacing:.08em}}
+
+.extra .art{background:linear-gradient(135deg,#e3d2ad,#cbd3ad);font-size:clamp(4rem,9vw,7rem);font-family:Georgia,serif}
+.extra .body{--accent:#536447}.extra .body a{margin-top:auto;background:var(--accent);border-color:var(--accent);color:white;font-weight:600}
+.portal.unset{opacity:.83}.portal.unset .body a{background:#eee5d5;color:#514638}
 </style>
 </head>
 <body>
@@ -80,59 +84,52 @@ input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #bcb09
 </defs>
 </svg>
 <main>
-<div class="top"><span class="brand">✦ Universo Cozy</span><button id="settings" type="button">Configurar accesos</button></div>
+<div class="top"><span class="brand">✦ Universo Cozy</span><a class="button" href="https://github.com/saphirafujur-tech/Wikinomo-Universo-Cozy/blob/genially/accesos.json" target="_blank" rel="noopener noreferrer">Editar enlaces en GitHub ↗</a></div>
 <header class="hero"><div class="flourish" aria-hidden="true">❦ · ❦</div><h1>Wikinomo</h1><p>Tu biblioteca, tus estudios y tu mundo docente en un mismo lugar.</p></header>
 <div class="portals">
 <article class="portal personal">
 <div class="art"><svg viewBox="0 0 500 240" role="img" aria-label="Libros abiertos, ovillo y hojas"><use href="#personal-art"/></svg></div>
 <div class="body"><span class="eyebrow">01 · Espacio personal</span><h2>Wikinomo Personal</h2><p>Explora tus lecturas, conocimientos, idiomas y proyectos de crochet.</p>
 <ul class="tags"><li>Bookflix</li><li>Atlas Scientiae</li><li>Inglés</li><li>Ecosistema de Hilos</li><li>Estudios</li></ul>
-<button id="personal" type="button">Configurar acceso personal</button></div>
+<a class="button" id="personal">Abrir Wikinomo Personal ↗</a></div>
 </article>
 <article class="portal teacher">
 <div class="art"><svg viewBox="0 0 500 240" role="img" aria-label="Pizarra, átomo y cuaderno docente"><use href="#teacher-art"/></svg></div>
 <div class="body"><span class="eyebrow">02 · Espacio docente</span><h2>Wikinomo Docente</h2><p>Accede a tu organización de clases, materiales y recursos de enseñanza.</p>
 <ul class="tags"><li>Teacher Wiki</li><li>Asignaturas</li><li>Teacher Hub</li><li>Recursos PCE</li></ul>
-<button id="teacher" type="button">Configurar acceso docente</button></div>
+<a class="button" id="teacher">Abrir Wikinomo Docente ↗</a></div>
 </article>
 </div>
-<footer>Los accesos se guardan en este navegador. Configúralos también en tus otros dispositivos.</footer>
+<h2 style="margin-top:42px;color:var(--green)">Otros espacios</h2>
+<div class="portals" id="extras"></div>
+<footer>Los enlaces se gestionan desde accesos.json en GitHub.</footer>
+
 </main>
-<dialog id="dialog" aria-labelledby="dialogTitle">
-<form id="config">
-<h2 id="dialogTitle">Configurar accesos</h2>
-<p>Pega las direcciones web de tus Wikinomo. Usa la URL publicada de cada aplicación.</p>
-<label for="personalUrl">Wikinomo Personal</label><input id="personalUrl" type="url" placeholder="https://…" autocomplete="off">
-<label for="teacherUrl">Wikinomo Docente</label><input id="teacherUrl" type="url" placeholder="https://…" autocomplete="off">
-<p id="error" role="alert"></p>
-<div class="actions"><button id="save" type="submit">Guardar</button><button id="cancel" type="button">Cancelar</button></div>
-</form>
-</dialog>
 <script>
 const $=id=>document.getElementById(id);
-const key='wikinomo-portal-links-v1';
-let links={personal:'',teacher:''};
 function validUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
-try{const saved=JSON.parse(localStorage.getItem(key)||'{}');links={personal:validUrl(saved.personal||''),teacher:validUrl(saved.teacher||'')}}catch(e){}
-function render(){
- for(const [id,label] of [['personal','personal'],['teacher','docente']]){
-  $(id).textContent=links[id]?'Abrir Wikinomo '+(id==='personal'?'Personal':'Docente')+' ↗':'Configurar acceso '+label;
- }
+function connect(el,url,label){const safe=validUrl(url);if(safe){el.href=safe;el.target='_blank';el.rel='noopener noreferrer';el.textContent=label}else{el.href='https://github.com/saphirafujur-tech/Wikinomo-Universo-Cozy/blob/genially/accesos.json';el.target='_blank';el.rel='noopener noreferrer';el.textContent='Configurar enlace en GitHub'}}
+function extra(icon,title,description,url){
+ const card=document.createElement('article');card.className='portal extra';
+ const art=document.createElement('div');art.className='art';art.textContent=icon;art.setAttribute('aria-hidden','true');
+ const body=document.createElement('div');body.className='body';
+ const h=document.createElement('h2');h.textContent=title;
+ const p=document.createElement('p');p.textContent=description;
+ const a=document.createElement('a');a.className='button';connect(a,url,'Abrir '+title+' ↗');
+ body.append(h,p,a);card.append(art,body);$('extras').append(card);
 }
-function settings(focus){
- $('personalUrl').value=links.personal;$('teacherUrl').value=links.teacher;$('error').textContent='';
- $('dialog').showModal();if(focus)$(focus+'Url').focus();
+async function init(){
+ try{
+  const res=await fetch('./accesos.json',{cache:'no-cache'});if(!res.ok)throw new Error('HTTP '+res.status);
+  const c=await res.json();
+  connect($('personal'),c.personal,'Abrir Wikinomo Personal ↗');
+  connect($('teacher'),c.docente,'Abrir Wikinomo Docente ↗');
+  extra('🧶','El Ecosistema de Hilos','Patrones, materiales y proyectos de crochet.',c.hilos);
+  extra('📚','Bookflix','Tu biblioteca y lecturas.',c.bookflix);
+  extra('🌷','Cozy Planner','Planificación y organización personal.',c.planner);
+  extra('🇬🇧','Inglés','Vocabulario y práctica de inglés.',c.ingles);
+ }catch(e){$('extras').textContent='No se pudieron cargar los enlaces. Revisa accesos.json en GitHub.'}
 }
-$('settings').onclick=()=>settings();
-for(const id of ['personal','teacher'])$(id).onclick=()=>{if(links[id])window.open(links[id],'_blank','noopener,noreferrer');else settings(id)};
-$('cancel').onclick=()=>$('dialog').close();
-$('config').onsubmit=e=>{
- e.preventDefault();const p=$('personalUrl').value.trim(),t=$('teacherUrl').value.trim();
- if((p&&!validUrl(p))||(t&&!validUrl(t))){$('error').textContent='Introduce direcciones HTTPS válidas.';return}
- const next={personal:validUrl(p),teacher:validUrl(t)};
- try{localStorage.setItem(key,JSON.stringify(next))}catch(e){$('error').textContent='El navegador no permite guardar accesos locales.';return}
- links=next;render();$('dialog').close();
-};
-render();
+init();
 </script>
 </body></html>
