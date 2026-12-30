@@ -1,15 +1,17 @@
-# Wikinomo · Universo Cozy
+# Universo Cozy
 
-Portada para acceder a Wikinomo Personal y Wikinomo Docente.
+Portada de acceso a Wikinomo Personal, Wikinomo Docente y los demás espacios.
 
-## Publicar
+## Cambiar enlaces
 
-En Settings → Pages, selecciona Deploy from a branch. Elige la rama principal del repositorio y la carpeta /(root). Pulsa Save. Cuando termine la publicación, GitHub mostrará Visit site.
+1. Abre [accesos.json](https://github.com/saphirafujur-tech/Wikinomo-Universo-Cozy/blob/genially/accesos.json).
+2. Pulsa el lápiz para editar y pega las URL HTTPS publicadas entre las comillas. Usa las URL de Sites o las URL /exec de Apps Script.
+3. Guarda con Commit changes en la rama genially. Los campos vacíos muestran un enlace para configurarlos en GitHub.
 
-## Configurar los accesos
+La portada lee el archivo al abrirse. Todos los dispositivos usan la misma configuración tras publicarse los cambios. No guardes tokens, contraseñas ni datos privados en el repositorio.
 
-Abre la portada publicada, pulsa Configurar accesos y pega las URL HTTPS de ambas aplicaciones. Para Apps Script usa las direcciones terminadas en /exec. Los enlaces se guardan en el navegador de cada dispositivo. Si borras los datos del navegador, tendrás que configurarlos de nuevo.
+## Publicación
 
-En Google Sites puedes añadir un botón con la dirección de la portada publicada.
+En Settings → Pages, selecciona Deploy from a branch, rama genially y /(root). Guarda y abre Visit site cuando termine la publicación. Si eliges otra rama, actualiza también los enlaces de edición en index.html.
 
-La portada no contiene tokens ni datos de Notion. Los permisos de las aplicaciones de destino se gestionan por separado.
+En Google Sites añade un botón con la URL publicada de GitHub Pages. Los sitios de destino conservan sus propios permisos. La portada no modifica Google Sites ni sincroniza las bases de Notion. Apps Script y las integraciones existentes siguen gestionando sus datos.
